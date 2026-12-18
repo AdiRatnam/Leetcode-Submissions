@@ -1,20 +1,24 @@
 class Solution:
-    def minSubArrayLen(self, target: int, nums: List[int]) -> int:
+    def minSubArrayLen(self, target: int, nums: list[int]) -> int:
+        
+        import math
         low = 0
         high = 0
-        n = len(nums)
-        summ = 0
-        import math
         res = math.inf
+        n = len(nums)
+        sum = 0 
+
         while (high<n):
-            summ = summ + nums[high]
-            while(summ>=target):
-                lenn = high - low + 1
-                res = min(res, lenn)
-                summ = summ - nums[low]
+            sum = sum + nums[high]
+
+            while(sum >= target):
+                wl = high - low + 1
+                res = min(wl,res)
+                sum = sum - nums[low]
                 low+=1
 
             high+=1
+
         if res == math.inf:
             return 0
         else:
