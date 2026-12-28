@@ -3,11 +3,8 @@ class Solution:
         res = []
         res.append(s[0])
         for i in range(1,len(s)):
-            if res:
-                if s[i] == res[-1]:
-                    res.pop()
-                else:
-                    res.append(s[i])
+            if res and s[i] == res[-1]:
+                res.pop()
             else:
                 res.append(s[i])
 
